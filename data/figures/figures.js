@@ -403,7 +403,7 @@ var figs = [
 "-^+ 1.1.1.4(2) ~_-~",
 
 // 1.1.2.1 through 1.1.2.4
-"+d_+ 1.1.2.1 ~d~_~D~",
+"+d_+ 1.1.2.1(7) ~d~_~D~",
 "-d_- 1.1.2.2(8) ~D~_~d~",
 "+id_+ 1.1.2.3(7) ~D~_~d~",
 "-id_- 1.1.2.4(8) ~d~_~D~",
@@ -817,7 +817,6 @@ var figs = [
 "+4joi4+ 2.4.8.3(46:71) ~''JIO44''~",
 "-4joi4- 2.4.8.4(47:72) ~''jio44''~",
 
-/*
 // Family 2.5. 90+90 degree alternating turns
 "F2.5 90+90degreeTurns",
 
@@ -863,7 +862,6 @@ var figs = [
 "-jo1jo2- 2.6.6.2 ~''j11j22''~",
 "-j1joi2- 2.6.6.3 ~''J11jio22''~",
 "-jo1jio2- 2.6.6.4 ~''j11JIO22''~",
-*/
 
 //
 // Family 3. Combinations of lines
@@ -2138,7 +2136,6 @@ var figs = [
 "+_ico&- 8.10.2.3(19) ~~~_Pm''_''V~",
 "-_ico&+ 8.10.2.4(18) ~~~_pM''_''v~",
 
-/*
 // Family 8.11. Cuban-vertical combinations
 "F8.11 cubanVertical",
 "+_cv(_)&+ 8.11.1.1 ~_c=~_~Z~_~V~",
@@ -2222,7 +2219,6 @@ var figs = [
 "-&vc(^)^+ 8.12.8.2 ~V~_~z~_~c_~",
 "+$ivc(^)^- 8.12.8.3 ~V~_~z~_~c_~",
 "-$ivc(^)^+ 8.12.8.4 ~v~_~Z~_~C_~",
-*/
 
 // family 9 placeholder
 'F9 rollsAndSpins',

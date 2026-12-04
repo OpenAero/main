@@ -123,11 +123,13 @@ OpenAero 2016.3.2
 - Adjusted rules for tailslides in Adv Unknown (NP2026-15)
 - Added 9.10.2-4.3 and 9.10.7-9.3 in Unl Unknown (NP2026-20)
 - Updated check for down-foot 3/4 flicks to include NP2026-20
+2027.1.1
+- Added 2027 reference sequences
 */
 
 // open the rules.push command
 rules.push(
-"year=2026",
+"year=2027",
     //#######################################################################################
     //#
     //# Define Unlimited programmes.
@@ -201,7 +203,7 @@ rules.push(
     "posnl=40",//assume no line judges
     "poslj=20",
 
-    'reference="@A" 5;3ifdh(\')\'\'22.\'\'~~ "@B" 2j2~ "@C" `+\'\'5ita``3if\'\' "@D" -````3,5.\'\'ig`6if,1\'~ "@E" ~.3,8\'pn(\'\',5f,8.\').\'\'-',
+    'reference="@A" 6dh(2)f "@B" 24,ifrc9,22 "@C" `````6s,4ibb(,22)``,3f "@D" ,44ta6 "@E" ,24\'\'k`,6f;6`````',
 
     "more=CIVA/IAC Unlimited Free Known",
 
@@ -1261,7 +1263,7 @@ rules.push(
 
 "figure-letters=ABCDE",
 
-'reference="@A" 24rp6- "@B" -2dh(,4)3f "@C" ,1m3,34- "@D" /sibpb(3)....4 "@E" ,2kf',
+'reference="@A" ,3,4\'dh\'\'2f. "@B" ``rp(22),24,1- "@C" ``+`3\'bb(.)\'8-` "@D" `9mf\'- "@E" -2jo15',
 
 // what info should be filled out
 "infocheck=pilot;actype;acreg;positioning",
@@ -1655,7 +1657,7 @@ rules.push(
 
 "figure-letters=ABCDE",
 
-'reference="@A" 22dh.\'\' "@B" rp2- "@C" ,24a44 "@D" \'2f.\'t.\'\' "@E" pb8.\'\'',
+'reference="@A" m44- "@B" 4h8 "@C" pb2 "@D" o22 "@E" rp1',
 
 // what info should be filled out
 "infocheck=pilot;actype;acreg;positioning",

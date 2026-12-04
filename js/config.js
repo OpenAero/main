@@ -40,6 +40,8 @@ This file is part of OpenAero.
 const OA = {};
 
 // catalogueMode makes the figures show as they would in the Catalogue
+// (NOT COMPLETE, would need major adjustment to provide full
+// Catalogue similar to current layout)
 // OA.catalogueMode = true;
 
 // OAconst is used to define properties of OA that should not
@@ -59,13 +61,21 @@ function OAconst (name, value) {
  A new x must be used for versions that create sequences not
  fully backward compatible with the previous version
 */
-const version = '2026.1.2';
+const version = '2027.1.2';
 // versionNew is an object that contains version update information
 // The structure is {vvv : [[ttt, n], ...], ...} , where
 // vvv = version number
 // ttt = update text
-// n   = importance (higher = more important)
+// n   = importance (higher = more important. Importance above 4 is marked red)
 const versionNew = {
+  '2027.1.2': [
+    ['Corrected CIVA Glider Advanced Free Known figures for 2027. These were incorrect from Nov 13th to Dec 3rd!', 5]
+  ],
+  '2027.1.1': [
+    ['Added CIVA Free Known figures for 2027', 4],
+    ['Added reversing Rolling Turns to the Catalogue (CIVA NP2027-9)', 4],
+    ['Added Cuban-Vertical/Vertical-Cuban figures to the Catalogue (CIVA NP2027-21)', 4],
+  ],
   '2026.1.2': [
     ['Added 2026/2027 NZAC sequences', 3],
     ['Added DKuV rules and logo', 3],
@@ -251,6 +261,9 @@ const versionNewMax = 10;
 const svgNS = "http://www.w3.org/2000/svg";
 // xlink Name Space for including image in svg
 const xlinkNS = "http://www.w3.org/1999/xlink";
+
+// Do we only use calculated K factors?
+OA.useCalculatedK = true;
 
 // Declare global Capacitor plugins object
 OA.plugins = {};
@@ -728,6 +741,9 @@ const rollAttitudes = {'0':'', '45':'d', '90':'v', '135':'d',
 // the nearest integer. To reduce division, the numbers are divided by 10 here.
 
 OAconst ('calcK', {
+  // Always use calculated K factors?
+  alwaysUse: false,
+
   // K factors for 1. Straight lines
   line : {
     270: 12, 315: 11, 0: 10, 45: 12, 90: 14,
@@ -746,7 +762,7 @@ OAconst ('calcK', {
   },
 
   // 4. Double the coefficients for straight lines in Family 1
-  doubleFamily1 : true,
+  doubleFamily1 : false,
 
   // 7. Turns. 0 = upright, 1 = inverted
   turn90 : {0: 10, 1: 13},
@@ -766,7 +782,8 @@ OAconst ('calcK', {
       nextRolls   : 0.5,
       rollReversal: 50,
       turnReversal: 50
-    }
+    },
+
   },
 
   // 9. Family 5
@@ -783,6 +800,10 @@ OAconst ('calcK', {
   // So no coding required
 
 });
+
+if (OA.calcK.alwaysUse) {
+  console.warn('Using calculated K Factors only !!!')
+}
 
 // ****************
 // define Regex patterns for drawing and sequence parsing

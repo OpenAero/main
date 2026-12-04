@@ -171,6 +171,8 @@ rules.push (
 // what info should be filled out
 "infocheck=pilot;actype;acreg;positioning",
 
+"more=incomplete",
+
 //###############################################################################
 //##### IAC ADVANCED FREE ##################################################
 //###############################################################################
@@ -239,6 +241,14 @@ rules.push (
 "k-max=421",
 "floating-point=1",
 
-"more=CIVA/IAC Unlimited Free"
+"more=CIVA/IAC Unlimited Free",
+
+//###############################################################################
+//##### General incompleteness warning ##########################################
+//###############################################################################
+
+"[incomplete]",
+"seqcheck-incomplete = disregardIncompletenessOfRules", // match that is always negative
+"incomplete-name = RULES ARE INCOMPLETE - use rulebook!"
 
 );

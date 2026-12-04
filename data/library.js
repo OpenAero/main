@@ -28,8 +28,14 @@
 // - The value is an OpenAero sequence link (use "File > Save as link" in OpenAero to generate)
 
 let library = {
-    'version': 2026.009,
+    'version': 2027.003,
 
+    '2027 CIVA Unl Free Known':'https://openaero.net/?s=hFVubGltaXRlZIdwb3dlcmVkiFByb2dyYW1tZTGJQ0lWQYo0MIswjSJAQSIgNmRoKDIpZiAiQEIiIDI0LGlmcmM5LLIgIkBDIiDg4GA2cyw0aeIoLLIp4CwzZiAiQEQiICy0dGE2ICJARSIgLDI0p2tgLDZmOzbg4GCPQ0lWQZAyMDI2LjEuMpFncmlkOjU',
+    '2027 CIVA Adv Free Known':'https://openaero.net/?s=hEFkdmFuY2Vkh3Bvd2VyZWSIUHJvZ3JhbW1lMYlDSVZBijMwizCNIkBBIiAsMyw0J2RopzJmLicgIkBCIiDgcnAosiksMjQsMS0gIkBDIiDgK2AzJ-IoLiknOC1gICJARCIgYDltZictICJARSIgLTJqbzE1j0NJVkGQMjAyNi4xLjKRZ3JpZDo1',
+    '2027 CIVA Int Free Known':'https://openaero.net/?s=hEludGVybWVkaWF0ZYdwb3dlcmVkiFByb2dyYW1tZTGJQ0lWQYozMIswjSJAQSIgbbQtICJAQiIgNGg4ICJAQyIgcGIyICJARCIgb7IgIkBFIiBycDGPQ0lWQZAyMDI2LjEuMpFncmlkOjU',
+    '2027 CIVA-Glider Unl Known':'https://openaero.net/?s=hFVubGltaXRlZIdnbGlkZXKIUHJvZ3JhbW1lIDGJQ0lWQYoyNYswjSJAQSIgaWQyZixpZi0gIkBCIiAt4ODg4HJjsivgICJAQyIgaXRhNCAiQEQiIGIupzQgIkBFIiAxam8xj0NJVkGQMjAyNi4xLjKRZ3JpZDo1',
+    '2027 CIVA-Glider Adv Known':'https://openaero.net/?s=hFVubGltaXRlZIdnbGlkZXKIUHJvZ3JhbW1lIDGJQ0lWQYoyNYswjSJAQSIg4CJ8IjVzJ2niLDRgICJAQiIgaCAiQEMiIC1pdicsNCAiQEQiIG8xICJARSIgYzKPQ0lWQZAyMDI3LjEuMZFncmlkOjU',
+    
     '2027 NZAC Primary Known 1':'https://openaero.net/?s=hFByaW1hcnmFTlpBQyAyMDI2LTI3h3Bvd2VyZWSIS25vd24gMYlOWkFDijONMyUgZCvgIGAraXYucy4nK2AgLTElIK6uJ2Ouri4sMicrYCBgK28g_isuJ2guJ6sgLjErj05aQUOQMjAyNS4xLjExkUI',
     '2027 NZAC Primary Known 2':'https://openaero.net/?s=hFByaW1hcnmFTlpBQyAyMDI2LTI3h3Bvd2VyZWSIS25vd24gMolOWkFDijONMyUgZCvgIGAraXYucy4nK2AgLTElIK6uJ2Ouri4sMicrYCBgK28g_isuJ2guJ6sgLjErj05aQUOQMjAyNS4xLjExkUI',
     '2027 NZAC Primary Known 3':'https://openaero.net/?s=hFByaW1hcnmFTlpBQyAyMDI2LTI3h3Bvd2VyZWSIS25vd24gM4lOWkFDijONZWQgqysyaqsrfiD-K2l2LnMuJ6t-IH4uJ2gup34gricxq34gKDIsMCkgMSUgp2OuLiwypyvgICgtMSwwKSAtMiUgb49OWkFDkDIwMjUuMS4xMZFC',

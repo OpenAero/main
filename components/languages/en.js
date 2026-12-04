@@ -233,6 +233,9 @@ lang.en = {
 'downwind' : 'Downwind',
 'downwindEntry' : 'Downwind entry',
 'drawingStyles' : 'Drawing styles',
+'drawingStylesChanged' : 'Some sequence drawing styles have been changed in Tools > Settings > Expert.<br>' +
+  'When saving, the sequence may appear differently on this OpenAero than on others! ' +
+  'The styles can be reset using RESET ALL.',
 'drawingStylesExplain' : '<p>All drawing styles can be changed here. ' +
   'Some useful ones: <strong>pos</strong>=positive line, ' +
   '<strong>neg</strong>=negative line, <strong>rollText</strong>=roll ' +

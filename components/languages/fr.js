@@ -210,6 +210,9 @@ lang.fr = {
 'downwind' : 'vent arrière',
 'downwindEntry' : 'Débuter vent arrière',
 'drawingStyles' : 'Paramètres de dessin',
+'drawingStylesChanged' : 'Certains styles de dessin de séquence ont été modifiés dans Outils > Paramètres > Expert.<br>' +
+  'Lors de l\'enregistrement, la séquence peut apparaître différemment sur cet OpenAero que sur d\'autres ! ' +
+  'Les styles peuvent être réinitialisés à l\'aide de "Valeur par défaut (tous les paramètres)".',
 'drawingStylesExplain' : '<p>Tous les paramètres du dessin peuvent être changés ici. ' +
   'Exemples : <strong>pos</strong>=ligne positive, ' +
   '<strong>neg</strong>=ligne negative, <strong>rollText</strong>=texte' +

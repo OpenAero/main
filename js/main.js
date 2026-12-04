@@ -329,7 +329,7 @@ if (!Array.prototype.findLastIndex) {
 // @param {Object} data - Event data from Capacitor.Plugins.App.addListener('appUrlOpen')
 // @param {string} data.url - Incoming URI (e.g., content://..., file://..., or https://openaero.net/...)
 async function handleCapacitorAppUrlOpen(data) {
-    if (!data || !data.url) return;
+    if (!data?.url) return;
 
     const uri = data.url;
 
@@ -387,12 +387,12 @@ async function capacitorSave(blob, filename) {
     let messageText = '';
     
     const addLinkCheckbox = document.getElementById('addSequenceLink');
-    if (addLinkCheckbox && addLinkCheckbox.checked) {
+    if (addLinkCheckbox?.checked) {
         const compressedSeq = compressSequence(OA.activeSequence.xml);
         messageText = `${OA.userText.emailHeader}\nhttps://openaero.net/?s=${encodeBase64Url(compressedSeq)}`;
     }
 
-    const isNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform());
+    const isNative = Boolean(window.Capacitor?.isNativePlatform());
 
     if (isNative) {
         try {
@@ -442,7 +442,7 @@ function blobToBase64(blob) {
 
 // Helper: Web browser fallback for saving/sharing
 function webSaveFallback(blob, filename, messageText) {
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: [new File([blob], filename)] })) {
+    if (navigator.canShare?.({ files: [new File([blob], filename)] })) {
         const file = new File([blob], filename, { type: blob.type || 'text/plain' });
         navigator.share({
             title: filename,
@@ -1038,16 +1038,16 @@ function switchSmallMobile() {
                 $('main'));
         }
         // lock orientation in portrait
-        if (window.screen.orientation && window.screen.orientation.lock) {
+        if (window.screen.orientation?.lock) {
             window.screen.orientation.lock('portrait');
         } else if (OA.platform.capacitor) { // If not natively available, try on Capacitor
-            OA.plugins.screenOrientation.lock('portrait');
+            OA.plugins?.screenOrientation?.lock('portrait');
         }
     } else {
-        if (window.screen.orientation && window.screen.orientation.unlock) {
+        if (window.screen.orientation?.unlock) {
             window.screen.orientation.unlock();
         } else if (OA.platform.capacitor) { // If not natively available, try on Capacitor
-            OA.plugins.screenOrientation.unlock();
+            OA.plugins?.screenOrientation?.unlock();
         }
 
         $('t_fuDesigner').parentNode.classList.remove('noDisplay');
@@ -1162,9 +1162,7 @@ function mobileMenuHeader() {
                 // copy menu title from previous menu
                 const ul = node.getElementsByTagName('UL')[0];
                 if (ul) {
-                    if (ul.getElementsByClassName('menuHeader')[0]) {
-                        ul.removeChild(ul.getElementsByClassName('menuHeader')[0]);
-                    }
+                    ul.getElementsByClassName('menuHeader')?.[0]?.remove();
                     const li = document.createElement('li');
                     li.classList.add('menuHeader');
                     li.innerHTML = `<span class="previousMenu"><i class="material-icons leftArrow"></i>${(menu === $('menu')) ? 'Menu' :
@@ -1682,8 +1680,12 @@ function aboutDialog() {
             }
         }
         alertBox(
-            sprintf(OA.userText.aboutText + (window.Windows ? 'Running on Windows' : ''), version, stableVersion.split(' ')[0], compText),
-            OA.userText.about + window.Windows ? 'Running on Windows' : 'Running on Windows');
+            sprintf(
+                OA.userText.aboutText + (window.Windows ? 'Running on Windows' : ''),
+                version, stableVersion.split(' ')[0], compText
+            ),
+            OA.userText.about + (window.Windows ? 'Running on Windows' : '')
+        );
         {
             const id = uniqueId();
             workerCallback[id] = function (value) {
@@ -3670,7 +3672,7 @@ function makeTextBlock(text) {
         t.setAttribute('style', OA.style.textBlock);
 
         // determine fontSize or use default of 20
-        let fontSize = OA.style.textBlock.match(/font-size:[ ]*(\d+)px/)[1] || 20;
+        let fontSize = OA.style.textBlock.match(/font-size:[ ]*(\d+)px/)?.[1] || 20;
 
         // Parse special codes
         let
@@ -4093,7 +4095,7 @@ function drawImage(attributes, svg = OA.SVGRoot.getElementById('sequence')) {
 
 // setDevice is called first, forcing asynchronous 
 async function setDevice () {
-    if (typeof Capacitor === 'undefined' || !Capacitor.isNativePlatform()) return;
+    if (!window.Capacitor?.isNativePlatform?.()) return;
 
     if (Capacitor.Plugins.Device) {
         return (await Capacitor.Plugins.Device.getInfo());   
@@ -4102,7 +4104,7 @@ async function setDevice () {
 
 // initCapacitor is called to load Capacitor plugins
 function initCapacitor() {
-    if (typeof Capacitor === 'undefined' || !Capacitor.isNativePlatform()) return;
+    if (!window.Capacitor?.isNativePlatform?.()) return;
 
     const nativePlugins = Capacitor.Plugins;
     
@@ -4134,7 +4136,7 @@ function initCapacitor() {
     OA.plugins.share = nativePlugins.Share || null;
     OA.plugins.splashScreen = nativePlugins.SplashScreen || null;
 
-    OA.platform.iosOnMac = (OA.plugins.device && OA.plugins.device.platform === 'ios' && OA.plugins.device.operatingSystem === 'mac');
+    OA.platform.iosOnMac = (OA.plugins.device?.platform === 'ios' && OA.plugins.device?.operatingSystem === 'mac');
 
     console.log('[Capacitor] Plugins available:', nativePlugins);
     console.log('[Capacitor] Plugins initialized:', OA.plugins);
@@ -4147,7 +4149,7 @@ function doOnLoad() {
 
     // Immediately remove splash screen on Capacitor app
     // as splash screen is shown by the app itself
-    if (OA.platform.capacitor) $('loading').remove();
+    if (OA.platform.capacitor) $('loading')?.remove();
 
     // Check browser requirements by checking for Promise support.
     // OpenAero will not function without it!
@@ -4186,8 +4188,8 @@ function doOnLoad() {
             $('t_openSequenceLink').parentNode.classList.remove('divider');
             $('t_scanQRcode').parentNode.classList.remove('noDisplay');
             // don't shrink view on Mac when entering text
-            OA.plugins.keyboard.setResizeMode({ mode: KeyboardResize.None });
-            OA.plugins.keyboard.setAccessoryBarVisible({ visible: false });
+            OA.plugins?.keyboard?.setResizeMode({ mode: KeyboardResize.None });
+            OA.plugins?.keyboard?.setAccessoryBarVisible({ visible: false });
         } else {
             // Set mobile interface
             mobileInterface();
@@ -4208,14 +4210,14 @@ function doOnLoad() {
             // Update save dialog
             $('saveFileAddSequenceLink').classList.remove('noDisplay');
 
-            console.log(JSON.stringify(OA.plugins.device.platform));
+            console.log(JSON.stringify(OA.plugins?.device?.platform));
 
             // add status bar inside webview
             $('capacitorStatusBar').classList.remove('noDisplay');
             $('mainOverlay').classList.add('Capacitor');
 
             // Remove splash screen in 1 second
-            setTimeout(async () => {await OA.plugins.splashScreen.hide();}, 1000);
+            setTimeout(async () => {await OA.plugins?.splashScreen?.hide();}, 1000);
         }
     }
 
@@ -4386,8 +4388,7 @@ function doOnLoad() {
     // Enable hiding dialogs by tapping outside dialog, but not in scrollbars
     for (const el of document.getElementsByClassName('boxbg')) {
         el.addEventListener('mousedown', function (e) {
-            if (e.target && e.target.classList &&
-                e.target.classList.contains('boxbg') &&
+            if (e.target?.classList?.contains('boxbg') &&
                 (e.target.clientWidth >= e.clientX) &&
                 (e.target.clientHeight >= e.clientY)) {
                 this.classList.add('noDisplay');
@@ -4451,13 +4452,13 @@ function doOnLoad() {
     // Load completed, except possibly for asynchronous rule loading.
     // Fade out and remove splash screen in a second
     if (!(OA.platform.capacitor)) {
-        setTimeout(function () { $('loading').style = 'opacity: 0.01;'; }, 600);
-        setTimeout(function () { $('loading').remove(); }, 1000);
+        setTimeout(() => { if ($('loading')) $('loading').style = 'opacity: 0.01;'; }, 600);
+        setTimeout(() => { $('loading')?.remove(); }, 1000);
     }
 
     currentUser();
 
-    //goThroughFigureGroups();
+    // goThroughFigureGroups(); // Activate for specific troubleshooting
 }
 
 // launchURL is run during doOnLoad (web) or on event onLaunched (App)
@@ -4554,7 +4555,7 @@ function appZoom(e) {
         '1.1', '1.25', '1.5', '1.75', '2', '2.5', '3'];
     let zoom = false;
     if (OA.platform.mobile) {
-        zoom = (parseInt($('zoom').textContent.match(/\d+/)[0])/100).toString();
+        zoom = (parseInt($('zoom').textContent.match(/\d+/)?.[0])/100 || 1).toString();
     } else {
         zoom = document.body.style.zoom ? document.body.style.zoom : '1';
     }
@@ -5525,7 +5526,7 @@ function addRollSelectElement(figNr, rollEl, elNr, parent) {
 
 // addProgrammeToMenu will add an entry in the library menu list
 function addProgrammeToMenu(key) {
-    const year = key.match(/^\d+/)[0];
+    const year = key.match(/^\d+/)?.[0];
     if (year) {
         let
             li = $(`year${year}`),
@@ -5544,12 +5545,12 @@ function addProgrammeToMenu(key) {
         const subli = document.createElement('li');
         // don't put the current year CIVA sequences under CIVA submenu
         if (key.match(/^[\d]+ CIVA(-Glider|)/) &&
-            (year === (version.match(/[\d]+/)[0]))) {
+            (year === (version.match(/[\d]+/)?.[0]))) {
             subli.innerHTML = `<span>${key.replace(/^[\d]+[ ]*/, '').replace(/ /g, '&nbsp;').replace(/-/g, '&#8209;')}</span>`;
             subli.setAttribute('id', `programme-${key}`);
             subli.addEventListener('click', programme, false);
         } else {
-            const group = key.match(/^[\d]+ ([^ ]+)/)[1];
+            const group = key.match(/^[\d]+ ([^ ]+)/)?.[1];
             let subul = $(`${year} ${group}`);
             // create new group if the group does not exist yet
             if (!subul) {
@@ -5806,12 +5807,23 @@ function saveDrawingStyles() {
 // loadDrawingStyles will load drawing styles from localStorage
 function loadDrawingStyles() {
   const styles = JSON.parse(localStorage.getItem('drawingStyles') || 'null');
+  let changes = false;
   if (styles) {
-for (const key in styles) {
-     if (key in OA.style) OA.style[key] = styles[key];
+    for (const key in styles) {
+        if (key in OA.style) {
+            OA.style[key] = styles[key];
+            if (OA.style[key] != styleSave[key]) changes = true;
+        }
     }
+    // Present an alert if changes were made, so the user is aware
+    // that sequence display will be different on other devices
+    if (changes) alertBox(
+        OA.userText.drawingStylesChanged,
+        OA.userText.drawingStyles
+    );
   }
 }
+
 // loadPrintDialogStorage will load the the print dialog settings from
 // storage
 function loadPrintDialogStorage() {
@@ -5879,7 +5891,7 @@ function updateStyle() {
     OA.style[$('styles').value] = this.value;
     // update rollFontSize if applicable
     if ($('styles').value === 'rollText') {
-        rollFontSize = OA.style.rollText.match(regexRollFontSize)[1];
+        rollFontSize = OA.style.rollText.match(regexRollFontSize)?.[1] || rollFontSize;
     }
     // redraw sequence
     draw();
@@ -5895,6 +5907,7 @@ function resetStyle(all) {
     }
     getStyle();
     draw();
+    saveDrawingStyles();
 }
 
 // stylingSave saves all styling values to an XML file
@@ -7145,7 +7158,11 @@ function checkUpdateDone() {
         list.sort(function (a, b) { return b[1] - a[1] });
         let li = '';
         for (let i = 0; i < Math.min(list.length, versionNewMax); i++) {
-            li += `<li>${list[i][0]}</li>\n`;
+            if (list[i][1] > 4) {
+                li += `<li><font color="red">${list[i][0]}</font></li>\n`;
+            } else {
+                li += `<li>${list[i][0]}</li>\n`;
+            }
         }
         // Assure that, after an update, rules in the database are
         // the same as those in the new version files 
@@ -7375,9 +7392,8 @@ function changeCombo(id, callback) {
 
     if ((id === 'rules') || (id === 'category')) {
         // clear program if this category exists but does not contain the program
-        if (OA.seqCheckAvail[ruleName] &&
-            OA.seqCheckAvail[ruleName].cats[categoryName] &&
-            !OA.seqCheckAvail[ruleName].cats[categoryName].seqs[programName]) {
+        if (OA.seqCheckAvail[ruleName]?.cats?.[categoryName] &&
+            !OA.seqCheckAvail[ruleName].cats?.[categoryName]?.seqs?.[programName]) {
             $('program').value = '';
         }
     }
@@ -7764,7 +7780,7 @@ function drawActiveLogo() {
         $('t_chooseLogo').classList.add('noDisplay');
         // Create logo svg
         let link = $('logoImage');
-        if (link.firstChild) link.firstChild.remove();
+        link.firstChild?.remove();
         link.appendChild(buildLogoSvg(OA.logoImg, 0, 0, width, height));
 
         $('removeLogo').classList.remove('noDisplay');
@@ -8722,8 +8738,10 @@ function changeFigureGroup() {
         $('figureChooserColumns').classList.add('noDisplay');
     }
 
+    // Set defaults
     OA.firstFigure = false;
     OA.goRight = false;
+    setYAxisOffset(yAxisOffsetDefault);
 
     removeChildNodes(table);
     for (let i = 0; i < OA.fig.length; i++) {
@@ -8908,50 +8926,39 @@ function changeFigureGroup() {
 // changeFigureGroup that is intended for various troubleshooting issues.
 // It is not used for normal functioning !!!
 function goThroughFigureGroups () {
-    let
-        arestiDraw = [],
-        families = [1,2,3,4,5,6,7,8], // draw all
-        svg = $('figureChooserSvg'),
+    const
+        built = [],
+        families = [1,2,3,4,5,6,7,8], // build all
         wrongK = [];
 
     for (let i = 0; i < OA.fig.length; i++) {
         // Do this asynchronously because it may take seconds on slow devices, blocking the interface
         Promise.resolve().then(() => {
-            // Only draw figures that are in selected families AND have not been
-            // drawn before (e.g. 1j and j)
+            // Only build figures that are in selected families AND have not been
+            // built before (e.g. 1j and j)
             if (
                 families.includes(parseInt(OA.fig[i].aresti[0].split('.')[0])) &&
-                !arestiDraw.includes(OA.fig[i].aresti + OA.fig[i].draw)
+                !built.includes(OA.fig[i].aresti + OA.fig[i].draw)
             ) {
-                if (!OA.fig[i].svg) {
-                    // The figure has not been drawn in this session, go ahead and draw it
-                    const figure = OA.fig[i].pattern          // start with original base
-                        .replace(/[\+]/g, '')               // remove +
-                        .replace(regexFullAnySpinRoll, '1') // replace full/any roll/spin symbols by '1'
-                        .replace(regexHalfRoll, '2');       // replace half roll symbols by actual half rolls
-                    OA.figures[-1] = []; // temporarily place the figure at index -1
 
-                    OA.attitude = OA.direction = (figure[0] != '-') ? 0 : 180;
+                // The figure has not been built in this session, go ahead and build it
+                const figure = OA.fig[i].pattern          // start with original base
+                    .replace(/[\+]/g, '')               // remove +
+                    .replace(regexFullAnySpinRoll, '1') // replace full/any roll/spin symbols by '1'
+                    .replace(regexHalfRoll, '2');       // replace half roll symbols by actual half rolls
+                OA.figures[-1] = []; // temporarily place the figure at index -1
 
-                    // build the figure
-                    const fig = buildFigure([i], figure, 1, -1, true);
-                    if (Math.abs(Math.round(fig.calcK.reduce ((s, a) => s + a, 0) / 10) - fig.k[0]) > 0) {
-                        wrongK.push(fig);
-                    }
+                OA.attitude = OA.direction = (figure[0] != '-') ? 0 : 180;
 
-                    // clear the svg
-                    prepareSvg(svg);
-                    // reset X and Y and clear figureStart to prevent adjusting
-                    // figure position
-                    OA.X = OA.Y = 0;
-                    OA.figureStart = [];
-                    // draw the figure
-                    //drawFullFigure(-1, true, svg);
+                // build the figure
+                const fig = buildFigure([i], figure, 1, -1, true);
+                if (Math.abs(Math.round(fig.calcK.reduce ((s, a) => s + a, 0) / 10) - fig.k[0]) > 0) {
+                    wrongK.push(fig);
                 }
 
-                // add this figure's Aresti number and pattern to arestiDraw
-                // so it is not drawn twice
-                arestiDraw.push(OA.fig[i].aresti + OA.fig[i].draw);
+                // add this figure's Aresti number and pattern to built
+                // so it is not built twice
+                built.push(OA.fig[i].aresti + OA.fig[i].draw);
             }
             if (i === OA.fig.length - 1) {
                 // When any figure was drawn, redraw sequence
@@ -9037,15 +9044,11 @@ function markUsedFigures() {
 // 'fit' in the selected sequence position. Figures in another
 // subsequence are not considered
 function markMatchingFigures() {
-    let sel = false;
     // for the Free (Un)known designer, the selector is hidden. We always do
     // replace in that case
-    if (OA.activeForm === 'FU') {
-        sel = 'figSelectorReplace';
-    } else {
-        let el = $('figureSelectorOptions');
-        if (el && el.getElementsByClassName('selected')[0]) sel = el.getElementsByClassName('selected')[0].id;
-    }
+    let sel = OA.activeForm === 'FU' ?
+        'figSelectorReplace' :
+        $('figureSelectorOptions')?.getElementsByClassName('selected')?.[0]?.id || false;
     let
         previousPattern = false,
         nextPattern = false;
@@ -9179,8 +9182,8 @@ function markNotAllowedFigures() {
                         aresti = aresti.match(/^queue-([0-9\.]+)/)[1];
                     }
 
-                    if (!(aresti in OA.checkAllowCatId) || (OA.checkCatGroup.k &&
-                        OA.checkCatGroup.k.maxperfig && (OA.checkCatGroup.k.maxperfig < totalK))) {
+                    if (!(aresti in OA.checkAllowCatId) ||
+                        (OA.checkCatGroup.k?.maxperfig && (OA.checkCatGroup.k.maxperfig < totalK))) {
                         illegalFigure(td[j]);
                     } else {
                         legalFigure(td[j]);
@@ -9221,7 +9224,7 @@ function selectFigure(e) {
     var fromChooser = (typeof e === 'object');
     if (fromChooser) {
         let options = $('figureSelectorOptions') ?
-            $('figureSelectorOptions').getElementsByClassName('selected')[0].id : false;
+            $('figureSelectorOptions').getElementsByClassName('selected')?.[0]?.id : false;
         // check if this was triggered by removing a figure. If so, do nothing
         if (!OA.fig[e.id]) return;
         // use the string if provided (for Queue figures)
@@ -9356,7 +9359,7 @@ function selectFigure(e) {
             selected[i].classList.remove('selected');
         }
         // add selected class to figure
-        if (e && e.parentNode.classList) {
+        if (e?.parentNode?.classList) {
             e.parentNode.classList.add('selected');
         }
         elFT.parentNode.parentNode.classList.add('hoverdisplay');
@@ -9609,7 +9612,7 @@ function makeMiniFormAScreen() {
         const
             previousRow = draggedRow.previousSibling,
             nextRow = draggedRow.nextSibling,
-            zoom = parseInt($('zoom').textContent.match(/\d+/)[0]) / 100;
+            zoom = parseInt($('zoom').textContent.match(/\d+/)?.[0]) / 100 || 1;
 
         function deltaY() {
             let dy;
@@ -9784,7 +9787,7 @@ function makeMiniFormAScreen() {
             </td>
         </tr>`;
     // Show maximum K when applicable, corrected for floatingPoint
-    if (OA.activeRules && OA.checkCatGroup.k && OA.checkCatGroup.k.max) {
+    if (OA.activeRules && OA.checkCatGroup.k?.max) {
     $('miniFormAFooter').innerHTML += OA.platform.smallMobile ?
         `<tr>
             <td colspan=${columns.length}>
@@ -9956,7 +9959,7 @@ function makeMiniFormA(x, y, tiny) {
         drawText('Total K', blockX + 32, blockY + 17, 'formATextMedium', 'middle', '', svg);
         drawText(figureK, blockX + 32, blockY + 38, 'formATextXL', 'middle', '', svg);
         // add maximum K (corrected for Floating Point) where applicable
-        if (OA.activeRules && OA.checkCatGroup.k && OA.checkCatGroup.k.max) {
+        if (OA.activeRules && OA.checkCatGroup.k?.max) {
             let max = OA.checkCatGroup.k.max;
             if (OA.checkCatGroup.floatingPoint) max -= OA.checkCatGroup.floatingPoint;
             drawText('Max K', blockX + totalWidth / 2, blockY + 54,
@@ -9972,7 +9975,7 @@ function makeMiniFormA(x, y, tiny) {
     } else {
         drawText(`Total K = ${figureK}`, blockX + 4, blockY + 21, 'miniFormATotal', 'start', '', svg);
         // add maximum K (corrected for Floating Point) where applicable
-        if (OA.activeRules && OA.checkCatGroup.k && OA.checkCatGroup.k.max) {
+        if (OA.activeRules && OA.checkCatGroup.k?.max) {
             let max = OA.checkCatGroup.k.max;
             if (OA.checkCatGroup.floatingPoint) max -= OA.checkCatGroup.floatingPoint;
             drawText(`(max K = ${max})`,
@@ -10021,7 +10024,7 @@ function grabFigure(evt) {
     // do not preventDefault as gridInfo may need inside clicks!
 
     // Put the coordinates of object evt in TrueCoords global.
-    if (evt.changedTouches && evt.changedTouches[0] && ('pageX' in evt.changedTouches[0])) {
+    if (evt.changedTouches?.[0] && ('pageX' in evt.changedTouches[0])) {
         OA.trueCoords.x = evt.changedTouches[0].pageX;
         OA.trueCoords.y = evt.changedTouches[0].pageY;
     } else {
@@ -10115,7 +10118,7 @@ function grabFigure(evt) {
         // clicked somewhere in the SVG container, maybe within figure bBox?
         // svg may be rescaled on smallMobile browser
         const margin = OA.platform.smallMobile ? svg.getAttribute('width') / viewBox[2] * 5 : 5;
-        const zoom = parseInt($('zoom').textContent.match(/\d+/)[0]) / 100;
+        const zoom = parseInt($('zoom').textContent.match(/\d+/)?.[0]) / 100 || 1;
         OA.grabPoint.x = OA.trueCoords.x / zoom;
         OA.grabPoint.y = OA.trueCoords.y / zoom;
         var x = OA.trueCoords.x / zoom;
@@ -10370,7 +10373,7 @@ function Drag(evt) {
     if (/^G/.test(OA.activeForm) && !OA.dragTarget.classList.contains('draggablePanel')) return;
 
     // put the coordinates of object evt in TrueCoords global
-    if (OA.platform.touch && evt.changedTouches && evt.changedTouches[0] && evt.changedTouches[0].pageX) {
+    if (OA.platform.touch && evt.changedTouches?.[0]?.pageX) {
         OA.trueCoords.x = evt.changedTouches[0].pageX;
         OA.trueCoords.y = evt.changedTouches[0].pageY;
     } else {
@@ -10960,7 +10963,7 @@ function setQueueMenuOptions() {
     $('t_addAllToQueue').parentNode.removeEventListener('mousedown', addAllToQueue);
     $('t_clearQueue').parentNode.removeEventListener('mousedown', clearQueue);
     $('t_saveQueueFile').parentNode.removeEventListener('mousedown', saveQueue);
-    if (OA.fig.slice(-1) && OA.fig.slice(-1)[0] && OA.fig.slice(-1)[0].group == 0) {
+    if (OA.fig.slice(-1)?.[0]?.group == 0) {
         $('t_clearQueue').parentNode.classList.remove('disabled');
         $('t_saveQueueFile').parentNode.classList.remove('disabled');
         $('t_clearQueue').parentNode.addEventListener('mousedown', clearQueue);
@@ -11137,9 +11140,7 @@ function queueToStorage() {
 // queueFromStorage retrieves the queue from localStorage
 function queueFromStorage() {
     const queue = JSON.parse (localStorage.getItem ('queue') || null);
-    while (queue && queue.length) {
-        OA.fig.push(queue.pop());
-    }
+    while (queue?.length) OA.fig.push(queue.pop());
     setQueueMenuOptions();
 }
 
@@ -11580,8 +11581,7 @@ function handleFreeDeselect(e) {
 // handleFreeSelect is called by mousedown on a Free (Un)known figure
 function handleFreeSelect(evt) {
     // need to do this to fix temporary selection on iOS
-    if (evt.target && evt.target.parentNode &&
-        evt.target.parentNode.classList.contains('removeFigureButton')) {
+    if (evt.target?.parentNode?.classList.contains('removeFigureButton')) {
         return;
     }
     const match = this.className.match(regexFuFigNr);
@@ -12545,7 +12545,7 @@ function makeFree() {
         // check if td was already occupied. Can happen on reversing
         // figures. If so, increase row
         let td = $(`sub${sub}col${col}row${row}`);
-        if (td && td.firstChild) row++;
+        if (td?.firstChild) row++;
         // add new row if it did not exist
         if (row > height) {
             tr = document.createElement('tr');
@@ -12632,7 +12632,7 @@ function makeFree() {
             const div = document.createElement('div');
             div.classList.add('UFKInFigure');
             div.innerHTML = 'Total K: ' + totalK;
-            if (OA.activeRules && OA.checkCatGroup.k && OA.checkCatGroup.k.max) {
+            if (OA.activeRules && OA.checkCatGroup.k?.max) {
                 div.innerHTML += '<br />Max K: ' + OA.checkCatGroup.k.max;
             }
             td.appendChild(div);
@@ -12825,7 +12825,7 @@ function makeFree() {
                 // set Free figure defaults. Should be overridden by rules
                 let freeFigMin = 5;
                 let freeFigMax = 5;
-                if (OA.activeRules && OA.checkCatGroup && OA.checkCatGroup.basefig) {
+                if (OA.activeRules && OA.checkCatGroup?.basefig) {
                     freeFigMin = OA.checkCatGroup.basefig.min - OA.figureLetters.length;
                     freeFigMax = OA.checkCatGroup.basefig.max - OA.figureLetters.length;
                 }
@@ -13043,6 +13043,8 @@ function draw() {
 
     // Adjust position of mini Form A    
     adjustMiniFormAPosition();
+
+    //insertQRCodeInEmptySpace(OA.SVGRoot);
 }
 
 // virtualKeyboard shows or hides the virtual keyboard for
@@ -13239,7 +13241,7 @@ function checkSequenceChanged(force) {
         // scale sequence if zoom is set on mobile
         if (OA.platform.mobile && (OA.activeForm !== 'FU')) {
             if (OA.SVGRoot.getAttribute('width') && OA.SVGRoot.getAttribute('height')) {
-                const zoom = parseInt($('zoom').textContent.match(/\d+/)[0]) / 100;
+                const zoom = parseInt($('zoom').textContent.match(/\d+/)?.[0]) / 100 || 1;
                 OA.SVGRoot.setAttribute('width', parseInt(OA.SVGRoot.getAttribute('width')) * zoom);
                 OA.SVGRoot.setAttribute('height', parseInt(OA.SVGRoot.getAttribute('height')) * zoom);
             }
@@ -13477,8 +13479,7 @@ function programme() {
 // dropSequence will attempt to load a sequence from a file dropped in
 // the main area
 function dropSequence(evt) {
-    if (evt && evt.dataTransfer && evt.dataTransfer.files &&
-        evt.dataTransfer.files[0]) {
+    if (evt?.dataTransfer?.files?.[0]) {
         noPropagation(evt);
         openSequence(evt);
     }
@@ -13486,13 +13487,12 @@ function dropSequence(evt) {
 
 // openSequence will load a sequence from a .seq file
 function openSequence(evt) {
-    const e = evt && evt.dataTransfer && evt.dataTransfer.files && evt.dataTransfer.files[0] ?
-        evt.dataTransfer.files[0] : $('file').files[0];
+    const file = evt?.dataTransfer?.files?.[0] || $('file').files[0];
     // Check if the current sequence was saved. If not, present a dialog
     if (!OA.sequenceSaved) {
         confirmBox(OA.userText.sequenceNotSavedWarning,
-            OA.userText.openSequence, () => { openFile(e, 'Sequence') });
-    } else openFile(e, 'Sequence');
+            OA.userText.openSequence, () => { openFile(file, 'Sequence') });
+    } else openFile(file, 'Sequence');
 }
 
 // openSequence will load a sequence from a .seq file
@@ -14502,7 +14502,7 @@ async function saveWithNativePicker(data, name, ext) {
         const writeResult = await capFs.writeFile(writeOptions);
 
         // 5. Present iOS Share Sheet to choose save location
-        if (Share && writeResult && (writeResult.uri || writeResult.url)) {
+        if (Share && (writeResult?.uri || writeResult?.url)) {
             const fileUri = writeResult.uri || writeResult.url;
 
             await Share.share({
@@ -14818,6 +14818,184 @@ function QRcode() {
     }, 10);
 }
 
+async function insertQRCodeInEmptySpace(svgElement, padding = 20, scale = 1, maxQRSize = 600) {
+  // 1. Find the optimal empty square on the edge/corner
+  const box = await findLargestEdgeEmptySquare(svgElement, padding, scale);
+
+  console.log(box);
+  if (!box || box.size <= 0) {
+    console.warn('No empty edge space found for QR code.');
+    return null;
+  }
+
+  // Cap the QR size if you don't want it huge on very empty sheets
+  const qrSize = Math.min(Math.floor(box.size), maxQRSize);
+
+  // 2. Generate the QR code in an offscreen div using your QRCode library
+  const tempDiv = document.createElement('div');
+  new QRCode(tempDiv, {
+    text: 'https://openaero.net/?s=' + encodeBase64Url(compressSequence(OA.activeSequence.xml)),
+    width: qrSize,
+    height: qrSize,
+  });
+
+  // 3. Extract the image data URL from the generated <canvas> or <img>
+  const qrCanvas = tempDiv.querySelector('canvas');
+  const qrImg = tempDiv.querySelector('img');
+  const dataUrl = qrCanvas ? qrCanvas.toDataURL('image/png') : qrImg?.src;
+
+  if (!dataUrl) {
+    console.error('Failed to extract QR code image.');
+    return null;
+  }
+
+  // 4. Remove any previously inserted auto-QR code (optional, prevents duplicates)
+  const existingQR = svgElement.querySelector('#auto-sequence-qr');
+  if (existingQR) existingQR.remove();
+
+  // 5. Append an SVG <image> element at the calculated coordinates
+  const svgImage = document.createElementNS(svgNS, 'image');
+  svgImage.setAttribute('id', 'auto-sequence-qr');
+  svgImage.setAttribute('x', box.x);
+  svgImage.setAttribute('y', box.y);
+  svgImage.setAttribute('width', qrSize);
+  svgImage.setAttribute('height', qrSize);
+  svgImage.setAttribute('href', dataUrl);
+  // Crisp pixel edges when zooming/printing
+  svgImage.setAttribute('style', 'image-rendering: pixelated;');
+
+  svgElement.appendChild(svgImage);
+
+  return { x: box.x, y: box.y, size: qrSize, placement: box.placement };
+}
+
+async function findLargestEdgeEmptySquare(svgElement, padding = 20, scale = 1) {
+  const viewBox = svgElement.viewBox.baseVal;
+  const origW = viewBox.width || svgElement.clientWidth;
+  const origH = viewBox.height || svgElement.clientHeight;
+
+  const width = Math.round(origW * scale);
+  const height = Math.round(origH * scale);
+  const padPx = Math.ceil(padding * scale);
+
+  // 1. Rasterize SVG to offscreen canvas
+  const serializer = new XMLSerializer();
+  const svgString = serializer.serializeToString(svgElement);
+  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(svgBlob);
+
+  const img = new Image();
+  img.width = width;
+  img.height = height;
+
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = url;
+  });
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, width, height);
+  URL.revokeObjectURL(url);
+
+  const { data } = ctx.getImageData(0, 0, width, height);
+
+  // 2. Build raw occupancy grid
+  const occupied = new Uint8Array(width * height);
+  for (let i = 0; i < width * height; i++) {
+    occupied[i] = data[i * 4 + 3] > 0 ? 1 : 0;
+  }
+
+  // 3. Dilate occupied pixels by `padPx` (2-pass sliding window)
+  const horizPadded = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++) {
+    const rowOffset = y * width;
+    let count = 0;
+    for (let x = 0; x <= Math.min(padPx, width - 1); x++) {
+      count += occupied[rowOffset + x];
+    }
+    for (let x = 0; x < width; x++) {
+      horizPadded[rowOffset + x] = count > 0 ? 1 : 0;
+      const addIdx = x + padPx + 1;
+      const remIdx = x - padPx;
+      if (addIdx < width) count += occupied[rowOffset + addIdx];
+      if (remIdx >= 0) count -= occupied[rowOffset + remIdx];
+    }
+  }
+
+  const paddedGrid = new Uint8Array(width * height);
+  for (let x = 0; x < width; x++) {
+    let count = 0;
+    for (let y = 0; y <= Math.min(padPx, height - 1); y++) {
+      count += horizPadded[y * width + x];
+    }
+    for (let y = 0; y < height; y++) {
+      paddedGrid[y * width + x] = count > 0 ? 1 : 0;
+      const addIdx = y + padPx + 1;
+      const remIdx = y - padPx;
+      if (addIdx < height) count += horizPadded[addIdx * width + x];
+      if (remIdx >= 0) count -= horizPadded[remIdx * width + x];
+    }
+  }
+
+  // 4. Maximal Square DP tracking best corner vs. best non-corner edge
+  const dp = Array.from({ length: height }, () => new Uint16Array(width));
+
+  let maxCornerSize = 0;
+  let bestCornerBR = { x: 0, y: 0 };
+
+  let maxEdgeSize = 0;
+  let bestEdgeBR = { x: 0, y: 0 };
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (paddedGrid[y * width + x] === 0) {
+        if (x === 0 || y === 0) {
+          dp[y][x] = 1;
+        } else {
+          dp[y][x] = 1 + Math.min(dp[y - 1][x], dp[y][x - 1], dp[y - 1][x - 1]);
+        }
+
+        const size = dp[y][x];
+        const topX = x - size + 1;
+        const topY = y - size + 1;
+
+        const touchesHorizEdge = topX === 0 || x === width - 1;
+        const touchesVertEdge = topY === 0 || y === height - 1;
+
+        if (touchesHorizEdge && touchesVertEdge) {
+          // Touches two perpendicular edges -> Corner square
+          if (size > maxCornerSize) {
+            maxCornerSize = size;
+            bestCornerBR = { x, y };
+          }
+        } else if (touchesHorizEdge || touchesVertEdge) {
+          // Touches one edge -> Non-corner edge square
+          if (size > maxEdgeSize) {
+            maxEdgeSize = size;
+            bestEdgeBR = { x, y };
+          }
+        }
+      }
+    }
+  }
+
+  // 5. Apply 25% threshold rule: prefer corner unless edge is > 25% larger
+  const useEdge = maxCornerSize === 0 || maxEdgeSize > maxCornerSize * 1.25;
+  const chosenSize = useEdge ? maxEdgeSize : maxCornerSize;
+  const chosenBR = useEdge ? bestEdgeBR : bestCornerBR;
+
+  return {
+    x: (chosenBR.x - chosenSize + 1) / scale + (viewBox.x || 0),
+    y: (chosenBR.y - chosenSize + 1) / scale + (viewBox.y || 0),
+    size: chosenSize / scale,
+    placement: useEdge ? 'edge' : 'corner',
+  };
+}
+
 // Helper to restore UI state when QR scanning ends or is cancelled
 async function resetScannerUI() {
     const Scanner = OA.plugins?.barcodeScanner;
@@ -14976,11 +15154,8 @@ function aircraft() {
 // Integrate print into main page and use screen and media print styles
 function printForms(evt) {
 
-    if (OA.platform.capacitor) {
-        beforePrint(evt);
-    } else {
-        window.print();
-    }
+    // Directly invoke beforePrint
+    beforePrint(evt);
 
     // restore title (changed in beforePrint)
     changeSequenceInfo();
@@ -14988,8 +15163,7 @@ function printForms(evt) {
     return true;
 }
 
-// Before printing, adjust layout. When using Capacitor, printing is
-// activated from this function also
+// Before printing, adjust layout.
 function beforePrint(evt) {
     buildForms(window, function (printBody) {
         // update the print style with margins
@@ -15015,45 +15189,71 @@ function beforePrint(evt) {
             $('noScreen').appendChild(printBody.childNodes[0]);
         }
         window.document.title = activeFileName();
+        
+        const printHtml = `
+            <html>
+            <head>
+            <style type="text/css">${$('printStyle').innerHTML}</style>
+            </head>
+            <body>
+            ${$('noScreen').innerHTML}
+            </body>
+            </html>`;
 
-        // On Capacitor, start printing now
         if (OA.platform.capacitor) {
-            let printHtml =
-                '<html>' +
-                '<head>' +
-                '<style type="text/css">' + $('printStyle').innerHTML + '</style>' +
-                '</head><body>' +
-                $('noScreen').innerHTML +
-                '</body>' +
-                '</html>';
-            OA.plugins.printer.printHtml({
-                html: printHtml
-            });
+            // Capacitor print
+            OA.plugins?.printer?.printHtml({html: printHtml});
+        } else {
+            // Non-capacitor print
+
+            // 1. Create a hidden iframe
+            const iframe = document.createElement('iframe');
+            iframe.style.position = 'fixed';
+            iframe.style.right = '0';
+            iframe.style.bottom = '0';
+            iframe.style.width = '0';
+            iframe.style.height = '0';
+            iframe.style.border = '0';
+            document.body.appendChild(iframe);
+
+            // 2. Write the generated HTML into the iframe
+            iframe.srcdoc = `<!DOCTYPE html>${printHtml}`;
+
+            // 3. Wait for content/images to load, then print and clean up
+            iframe.onload = function () {
+                iframe.contentWindow.focus();
+                iframe.contentWindow.print();
+                
+                // Remove the iframe after printing completes
+                setTimeout(() => {
+                    document.body.removeChild(iframe);
+                }, 1000);
+            };
         }
 
     });
 }
 
 // buildForms will format selected forms for print or save. When
-// win=true, a body is created in window win and callback executed
+// win is not false, a body is created in window win and callback executed
 // with this body (for print).
 // Otherwise an SVG holding the forms is sent to callback
 function buildForms(win, callback) {
-    var
+    const
         activeFormSave = OA.activeForm,
-        svg = '',
-        translateY = 0,
         // save the miniFormA value and set miniFormA depending on checkbox
         miniFormASave = OA.miniFormA,
         // save the Sequence Notes check
         sequenceNotesSave = $('printNotes').checked,
         // save the current logo
-        logoSave = $('logo').value,
-        fname = activeFileName() || 'sequence';
+        logoSave = $('logo').value;
+    let
+        svg = '',
+        translateY = 0;
 
     // buildMulti is used when building multiple sequences for print/save
     function buildMulti() {
-        var file = OA.multi.fileList[0];
+        const file = OA.multi.fileList[0];
         $('processingMultiCounter').innerHTML = sprintf(
             OA.userText.processingMultiCounter, file.name, OA.multi.fileList.length);
         console.log('Processing: ' + file.name);
@@ -15064,15 +15264,14 @@ function buildForms(win, callback) {
 
         activateXMLsequence(file.sequence, true);
 
-        // Add sequence file name if checked
+        // Add sequence file name if checked.
         // Do this by putting it in the Notes area. If the 'Sequence Notes'
-        // box is already ticked, add it before any existing Notes
+        // box is already ticked, add it before any existing Notes.
         if ($('showFileName').checked) {
-            var e = $('printNotes');
-            var t = $('notes').value;
-            t = ((t != '') && e.checked) ? file.name + ' - ' + t : file.name;
+            let t = $('notes').value;
+            t = ((t != '') && $('printNotes').checked) ? file.name + ' - ' + t : file.name;
             $('notes').value = t;
-            e.setAttribute('checked', true);
+            $('printNotes').setAttribute('checked', true);
         }
 
         // anonymize sequence if checked
@@ -15206,7 +15405,8 @@ function buildForms(win, callback) {
     // Remove 'screen' class of sequenceArea
     $('sequenceArea').classList.remove ('screen');
 
-    if (win) var body = win.document.createElement('body');
+    // Define the body when win is set
+    const body = win ? win.document.createElement('body') : null;
 
     // start the process, multi or single
     if (OA.multi.fileList.length) {
@@ -15217,14 +15417,13 @@ function buildForms(win, callback) {
         OA.multi.processing = 'print';
         infoBox(
             '<span id="processingMultiCounter"></span>',
-            OA.userText.printMulti);
+            OA.userText.printMulti
+        );
         buildMulti();
     } else buildSingle();
 
-    // Restore 'screen' class of sequenceArea
-    $('sequenceArea').classList.add ('screen');
-    
     // Reset the screen to the normal view
+    $('sequenceArea').classList.add ('screen');
     OA.miniFormA = miniFormASave;
     selectForm(activeFormSave);
 }
@@ -15712,7 +15911,7 @@ function buildForm(print) {
     if ($('printNotes').checked) {
         const
             group = document.createElementNS(svgNS, 'g'),
-            dy = OA.style.printNotes.match(/font-size[ ]*:[ ]*([\d]+)/)[1],
+            dy = OA.style.printNotes.match(/font-size[ ]*:[ ]*([\d]+)/)?.[1] || 0,
             lines = $('notes').value.replace(/\r/g, '').split('\n');
         
         // rebuild entire svg in group
@@ -15752,10 +15951,9 @@ function buildForm(print) {
     // For some reason serializeToString may convert the xlink:href to
     // a0:href or just href for the logo image
     // So we change it back right away because otherwise the logo isn't displayed
-    let sequenceSVG = new XMLSerializer().serializeToString(mySVG).replace(/ [^ ]*href/g, ' xlink:href');
-    sequenceSVG = '<?xml version="1.0" standalone="no"?>\n' +
-        '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" ' +
-        '"http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">\n' + sequenceSVG;
+    let sequenceSVG = `<?xml version="1.0" standalone="no"?>
+        '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
+        ${new XMLSerializer().serializeToString(mySVG).replace(/ [^ ]*href/g, ' xlink:href')}`;
 
     // create Black & White forms when checked
     if ($('blackWhite').checked) {
@@ -16526,7 +16724,7 @@ function buildScoreColumn(svg) {
             drawText(
                 'Name:',
                 595,
-                y + 15 + parseInt(OA.style.formAText.match(/font-size[ ]*:[ ]*(\d+)px/)[1]),
+                y + 15 + parseInt(OA.style.formAText.match(/font-size[ ]*:[ ]*(\d+)px/)?.[1]),
                 'formAText',
                 'start',
                 '',
@@ -16541,7 +16739,7 @@ function buildScoreColumn(svg) {
             drawText(
                 'Name:',
                 595,
-                y + 15 + parseInt(OA.style.formAText.match(/font-size[ ]*:[ ]*(\d+)px/)[1]),
+                y + 15 + parseInt(OA.style.formAText.match(/font-size[ ]*:[ ]*(\d+)px/)?.[1]) || 12,
                 'formAText',
                 'start',
                 '',
@@ -16901,7 +17099,7 @@ function saveFigs() {
             displaySelectedFigure();
             let svg = $('selectedFigureSvg');
             if (!$('saveFigsSeparateFigureNumbers').checked) {
-                svg.getElementsByClassName('figNr')[0].remove();
+                svg.getElementsByClassName('figNr')[0]?.remove();
             }
             svg.setAttribute('width', width);
             svg.setAttribute('height', height);
@@ -16933,9 +17131,9 @@ function saveFigs() {
                 });
             } else {
                 // convert svg to standalone
-                svg = '<?xml version="1.0" standalone="no"?>\n' +
-                    '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" ' +
-                    '"http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">\n' + svg;
+                svg = `<?xml version="1.0" standalone="no"?>
+                    <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.2//EN" "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12.dtd">
+                    ${svg}`;
                 zip.file(fName + '.svg', svg);
                 i++;
                 zipFigure();
@@ -18474,6 +18672,11 @@ function buildFigure(figNrs, figString, seqNr, figStringIndex, figureChooser) {
         figCheckLine = figCheckLine.replace('  ', ' 0.0.0.0 ').replace(/ $/, ' 0.0.0.0');
     }
 
+    // Do we use the assigned or calculated K?
+    if (OA.calcK.alwaysUse) {
+        kFactors[0] = Math.abs(Math.round(calcK.reduce ((s, a) => s + a, 0) / 10));
+    }
+
     // The figure is complete. Create the final figure object for later
     // processing such as drawing Forms and point & click figure editing
     Object.assign(OA.figures[figStringIndex], {
@@ -18489,7 +18692,7 @@ function buildFigure(figNrs, figString, seqNr, figStringIndex, figureChooser) {
         entryDir: entryDir,
         exitAtt: OA.attitude,
         exitDir: OA.direction,
-        family: OA.figGroup[OA.fig[figNr].group] ?
+        family: OA.figGroup[OA.fig[figNr]?.group] ?
             lang.en.figureGroups[OA.figGroup[OA.fig[figNr].group].name] : '',
         k: kFactors,
         paths: paths,
@@ -19181,7 +19384,7 @@ function parseSequence() {
                 base = figure.replace(regexComments, '').replace(/[^a-zA-Z\-]+/g, '');
                 // Replace any x> format to move forward by x times >
                 if (regexMoveForward.test(figure)) {
-                    const moveFwd = OA.fig.match(regexMoveForward)[0];
+                    const moveFwd = figure.match(regexMoveForward)[0];
                     if (parseInt(moveFwd)) {
                         figure = figure.replace(regexMoveForward, parseInt(moveFwd) + moveFwd.length - moveFwd.match(/\d*/).length - 1);
                     } else {
@@ -19361,7 +19564,7 @@ function parseSequence() {
             } else warning += OA.userText.OLANBumpBugWarningMulti;
         }
         if (OA.OLAN.nBugFigs.length >= 1) {
-            warning += 'Fig ' + OA.OLAN.OLAN.nBugFigs.join(' and ');
+            warning += 'Fig ' + OA.OLAN.nBugFigs.join(' and ');
             if (OA.OLAN.nBugFigs.length < 2) {
                 warning += OA.userText.OLANNBugWarning;
             } else warning += OA.userText.OLANNBugWarningMulti;

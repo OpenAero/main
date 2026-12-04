@@ -207,6 +207,9 @@ lang.de = {
   'downwind' : 'Rückenwind',
   'downwindEntry' : 'Rückenwindeingang',
   'drawingStyles' : 'Zeichnungsstile',
+  'drawingStylesChanged' : 'Einige Zeichenstile für die Sequenz wurden unter Werkzeuge > Einstellungen > Expert geändert.<br>' +
+  'Beim Speichern wird die Sequenz in diesem OpenAero möglicherweise anders dargestellt als in anderen! ' +
+  'Die Stile können mit "Alles zurücksetzen" zurückgesetzt werden.',
   'drawingStylesExplain' : '<p>Alle Zeichnungsstile sind hier änderbar. ' +
     'Einige nützliche: <strong>pos</strong>=Positive Linie, ' +
     '<strong>neg</strong>=Negative Linie, <strong>rollText</strong>=Rollen Text ' +

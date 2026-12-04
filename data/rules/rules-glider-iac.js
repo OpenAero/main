@@ -298,11 +298,4 @@ rules.push (
 "infocheck=pilot;actype;acreg;positioning",
 "more=incomplete",
 
-//###############################################################################
-//##### General incompleteness warning ##########################################
-//###############################################################################
-
-"[incomplete]",
-"seqcheck-incomplete = disregardIncompletenessOfRules", // match that is always negative
-"incomplete-name = RULES ARE INCOMPLETE - use rulebook!"
 );

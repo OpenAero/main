@@ -119,10 +119,14 @@ OpenAero 2016.1
  * - Added 9.8.4.2 to Unl, 9.8.5.1 to Adv and Unl (NP2026-3)
  * - Added 7.8.8.1 to Adv (NP2026-5)
  * - Added roll restriction A.10.1.3 (NP2026-5)
+ * 2027.1.1
+ * - Added 2027 reference sequences
+ * 2027.1.2
+ * - Updated 2027 reference sequences because Adv was incorrect
 */
 
 rules.push (
-"year=2026",
+"year=2027",
 //###################################################################################
 //################################ CIVA GLIDERS KNOWN ###############################
 //###################################################################################
@@ -137,7 +141,7 @@ rules.push (
 
 "figure-letters=ABCDE",
 
-'reference="@A" id2f,2 "@B" o22 "@C" ,4b.2if "@D" ita4 "@E" 1jo1',
+'reference="@A" id2f,if- "@B" -````````rc22+`` "@C" ita4 "@D" b.\'\'4 "@E" 1jo1',
 
 // what info should be filled out
 "infocheck=pilot;actype;acreg;positioning",
@@ -1019,7 +1023,7 @@ rules.push (
 
 "figure-letters=ABCDE",
 
-'reference="@A" id2- "@B" -,24c\'\'- "@C" -2t4 "@D" b..4 "@E" o1',
+'reference="@A" ``"|"5s\'ibb,4` "@B" h "@C" -iv\',4 "@D" o1 "@E" c2',
 
 // what info should be filled out
 "infocheck=pilot;actype;acreg;positioning",

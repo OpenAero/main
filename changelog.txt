@@ -1,3 +1,13 @@
+2027.1.2
+* Corrected CIVA Glider Advanced Free Known figures for 2027
+
+2027.1.1
+* Fixed printing of multiple sequences
+* Added CIVA Free Known figures for 2027
+* Updated CIVA Free Known rules for 2027
+* Added reversing Rolling Turns to the Catalogue (CIVA NP2027-9)
+* Added Cuban-Vertical/Vertical-Cuban figures to the Catalogue (CIVA NP2027-21)
+
 2026.1.2
 * Added caller texts for automated sequence calling (Issue #286)
 * Updated BAeA naming for 2026 Sports Unknown, archived 2025 ruleset
@@ -5,6 +15,8 @@
 * Added NZAC rules for 2026/2027
 * Added DKuV rules and logo
 * Converted app from (deprecated) Cordova to Capacitor (many changes)
+* Improved figure size in Chooser on phone
+* Added automatic saving of updated drawing styles in Settings > Expert
 
 2026.1.1
 * Added CIVA Free Known figures for 2026
